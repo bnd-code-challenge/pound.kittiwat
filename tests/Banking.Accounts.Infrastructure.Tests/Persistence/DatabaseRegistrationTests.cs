@@ -11,7 +11,7 @@ public class DatabaseRegistrationTests
     private static ServiceProvider BuildProvider(Dictionary<string, string?> settings)
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
-        return new ServiceCollection().AddAccountsInfrastructure(configuration).BuildServiceProvider();
+        return new ServiceCollection().AddLogging().AddAccountsInfrastructure(configuration).BuildServiceProvider();
     }
 
     [Fact]

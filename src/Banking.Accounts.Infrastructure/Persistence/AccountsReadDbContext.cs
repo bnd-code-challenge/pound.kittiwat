@@ -3,19 +3,11 @@ using Microsoft.EntityFrameworkCore;
 namespace Banking.Accounts.Infrastructure.Persistence;
 
 /// <summary>
-/// Read side. Connected to the REPLICA database. Used by queries only:
-/// no change tracking, and saving is not allowed.
+/// Read side: same scaffolded model, connected to the REPLICA database.
+/// No-tracking is set as the default at registration. Saving is not allowed.
 /// </summary>
-public sealed class AccountsReadDbContext : DbContext
+public sealed class AccountsReadDbContext(DbContextOptions<AccountsReadDbContext> options) : AccountsDbContext(options)
 {
-    public AccountsReadDbContext(DbContextOptions<AccountsReadDbContext> options)
-        : base(options)
-    {
-        ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;
-    }
-
-    protected override void OnModelCreating(ModelBuilder modelBuilder) => AccountsDbContext.ConfigureModel(modelBuilder);
-
     public override int SaveChanges(bool acceptAllChangesOnSuccess) =>
         throw new InvalidOperationException("The read database context is read-only.");
 
