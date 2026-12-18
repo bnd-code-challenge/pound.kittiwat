@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Banking.Accounts.Api/Banking.Accounts.Api.csproj" />
+    <Project Path="src/Banking.Accounts.Application/Banking.Accounts.Application.csproj" />
+    <Project Path="src/Banking.Accounts.Domain/Banking.Accounts.Domain.csproj" />
+    <Project Path="src/Banking.Accounts.Infrastructure/Banking.Accounts.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Banking.Accounts.Api.Tests/Banking.Accounts.Api.Tests.csproj" />
+    <Project Path="tests/Banking.Accounts.Application.Tests/Banking.Accounts.Application.Tests.csproj" />
+    <Project Path="tests/Banking.Accounts.Domain.Tests/Banking.Accounts.Domain.Tests.csproj" />
+    <Project Path="tests/Banking.Accounts.Infrastructure.Tests/Banking.Accounts.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>
